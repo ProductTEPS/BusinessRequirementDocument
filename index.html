@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Engagement and Placement System - Business Requirements Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .acronym {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(248, 249, 250, 0.95);
+        }
+
+        nav h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            scroll-margin-top: 100px;
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #495057;
+            margin: 15px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-point {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .persona-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .persona-card:hover {
+            transform: translateX(10px);
+        }
+
+        .module-card {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .operations-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .operations-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .operation-item {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+            border: 1px solid #667eea;
+            font-weight: 500;
+        }
+
+        .channel-badge {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        li::before {
+            content: '▸';
+            color: #667eea;
+            position: absolute;
+            left: -10px;
+            font-weight: bold;
+        }
+
+        .workflow-item {
+            background: linear-gradient(to right, #f5f7fa, transparent);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .workflow-arrow {
+            color: #667eea;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .requirement-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .requirement-label {
+            font-weight: bold;
+            color: #495057;
+            min-width: 120px;
+        }
+
+        .requirement-value {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .business-value-card {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .business-value-card h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .business-value-card ul li::before {
+            color: white;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid #e9ecef;
+            color: #6c757d;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Talent Engagement and Placement System</h1>
+            <div class="subtitle">Business Requirements Document</div>
+        </header>
+
+        <nav>
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#executive-summary">Executive Summary</a></li>
+                <li><a href="#personas">Personas</a></li>
+                <li><a href="#modules">Core Modules</a></li>
+                <li><a href="#workflows">Key Workflows</a></li>
+                <li><a href="#nfr">Non-Functional Requirements</a></li>
+                <li><a href="#governance">Governance & Compliance</a></li>
+                <li><a href="#business-value">Business Value</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <section id="executive-summary">
+                <h2>1. Executive Summary</h2>
+                <div class="executive-summary">
+                    <p>The Talent Engagement and Placement System (TEPS) will serve as Quadrant's enterprise-grade platform to centralize candidate information, streamline workflows, and strengthen relationships with referrers, candidates, and clients.</p>
+                    
+                    <h4 style="margin-top: 20px;">The system ensures that:</h4>
+                    <div class="summary-point">
+                        <strong>Bench Sales</strong> drive candidate intake, verification, and case management.
+                    </div>
+                    <div class="summary-point">
+                        <strong>Leadership</strong> leverage the system for fast candidate lookup and business insights.
+                    </div>
+                    <div class="summary-point">
+                        <strong>Recruitment</strong> steps in when internal and referral sources are insufficient.
+                    </div>
+                    <div class="summary-point">
+                        <strong>Clients and Referrers</strong> receive transparent, timely, and professional communication.
+                    </div>
+                    
+                    <p style="margin-top: 20px;">By replacing fragmented manual processes with a structured, intelligent system, TEPS reduces delays, minimizes duplicate efforts, and provides transparency and accountability across the organization.</p>
+                </div>
+            </section>
+
+            <section id="personas">
+                <h2>2. Personas (WHO)</h2>
+                
+                <div class="persona-card">
+                    <h3>2.1 Leadership (Business Development)</h3>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Use TEPS to look up candidates against client requirements in real time</li>
+                        <li>Access business insights and analytics, including:
+                            <ul>
+                                <li>Candidate pool strength by skill/visa/location</li>
+                                <li>Open requirements vs. available candidates (common for all)</li>
+                                <li>Pipeline health (submissions, shortlist, placements)</li>
+                            </ul>
+                        </li>
+                        <li>Occasionally forward candidate resumes/profiles collected from events, contacts, or referrals to a central mailbox (e.g., placeme@quadrant.com)</li>
+                    </ul>
+                    
+                    <h4>Communication Layer:</h4>
+                    <ul>
+                        <li><strong>Referrer updates:</strong> AI-assisted, editable</li>
+                        <li><strong>Channels:</strong> <span class="channel-badge">Outlook</span><span class="channel-badge">Teams</span><span class="channel-badge">WhatsApp</span><span class="channel-badge">SMS</span></li>
+                    </ul>
+
+                    <div class="operations-section">
+                        <h4>Permitted Operations:</h4>
+                        <span class="operation-item">✓ View Information</span>
+                        <span class="operation-item">✓ Lookup Candidates</span>
+                    </div>
+                </div>
+
+                <div class="persona-card">
+                    <h3>2.2 Bench Sales (Internal Hiring – Core Owners) <span class="priority-badge">Core Owners</span></h3>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Receive candidate resumes (from centralized mailbox or referrals)</li>
+                        <li>Conduct phone call with candidate → collect details via intake form (personal info, referrer, "how did you hear about us," resume)</li>
+                        <li>Perform background verification (LinkedIn validation, education check, experience verification)</li>
+                        <li>Enter verified candidate into TEPS → case created</li>
+                        <li>Notify candidate and referrer of status updates</li>
+                        <li>Handle requirement requests:
+                            <ul>
+                                <li>Search first within Quadrant employees (full-time H1/EAD-OPT)</li>
+                                <li>Second, search within Placeme pool</li>
+                                <li>If none match → mark as Not Found Internally and forward to Recruitment</li>
+                            </ul>
+                        </li>
+                        <li>Manage candidate lifecycle, case notes, and logs</li>
+                        <li>Shortlist candidates and send to Account Manager for client submission</li>
+                    </ul>
+                    
+                    <h4>Communication Layer:</h4>
+                    <ul>
+                        <li><strong>Candidate updates, Referrer updates</strong></li>
+                        <li><strong>Channels:</strong> <span class="channel-badge">Outlook</span><span class="channel-badge">Teams</span><span class="channel-badge">WhatsApp</span><span class="channel-badge">SMS</span></li>
+                    </ul>
+
+                    <div class="operations-section">
+                        <h4>Permitted Operations:</h4>
+                        <span class="operation-item">✓ Create New Records</span>
+                        <span class="operation-item">✓ View Information</span>
+                        <span class="operation-item">✓ Edit/Update Records</span>
+                    </div>
+                </div>
+
+                <div class="persona-card">
+                    <h3>2.3 Recruitment / HR (External Hiring)</h3>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Search and engage external candidates when internal/referral sources fail</li>
+                        <li>Manage full external candidate lifecycle (intake → verification → case management)</li>
+                        <li>Prepare and finalize submissions for Account Manager review</li>
+                    </ul>
+                    
+                    <h4>Communication Layer:</h4>
+                    <ul>
+                        <li><strong>Candidate updates, Client submission drafts</strong></li>
+                        <li><strong>Channels:</strong> <span class="channel-badge">Outlook</span><span class="channel-badge">Teams</span><span class="channel-badge">WhatsApp (optional for candidates)</span><span class="channel-badge">SMS</span></li>
+                    </ul>
+
+                    <div class="operations-section">
+                        <h4>Permitted Operations:</h4>
+                        <span class="operation-item">✓ Create New Records</span>
+                        <span class="operation-item">✓ View Information</span>
+                        <span class="operation-item">✓ Edit/Update Records</span>
+                    </div>
+                </div>
+
+                <div class="persona-card">
+                    <h3>2.4 Admin</h3>
+                    
+                    <h4>Responsibilities:</h4>
+                    <ul>
+                        <li>Manage user accounts and permissions</li>
+                        <li>Enforce security, compliance, and governance</li>
+                        <li>Maintain audit logs</li>
+                    </ul>
+
+                    <div class="operations-section">
+                        <h4>Permitted Operations:</h4>
+                        <span class="operation-item">✓ Create New Records</span>
+                        <span class="operation-item">✓ View Information</span>
+                        <span class="operation-item">✓ Edit/Update Records</span>
+                        <span class="operation-item">✓ System Administration</span>
+                        <span class="operation-item">✓ User Management</span>
+                        <span class="operation-item">✓ Role Assignment</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="modules">
+                <h2>3. Core Modules (WHAT)</h2>
+                
+                <div class="module-card">
+                    <h3>3.1 Candidate Management</h3>
+                    <ul>
+                        <li>Central repository for candidate profiles</li>
+                        <li>Mandatory field enforcement (Visa, LinkedIn, Education, Experience)</li>
+                        <li>Resume upload + deduplication</li>
+                        <li>Status toggle (Active/Inactive)</li>
+                        <li>Edit history fully logged</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.2 Search & Requirement Matching</h3>
+                    <ul>
+                        <li>SQL + Azure Search integration</li>
+                        <li>JD-to-candidate AI ranking with "why this match" explanation</li>
+                        <li>Prioritized lookup: Quadrant employees → Referrer candidates → External candidates</li>
+                        <li>Search results limited to top N (5/10/custom) or all matches</li>
+                        <li>Each result shows: basic details, insights, last discussion, notes, and logs</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.3 Case Management</h3>
+                    <ul>
+                        <li>Bench Sales as case owners</li>
+                        <li>Track candidate lifecycle from intake → verification → shortlist → submission</li>
+                        <li>SLA alerts and reminders</li>
+                        <li>Notes, discussions, and communication logs attached to cases</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.4 Communication Layer</h3>
+                    <ul>
+                        <li><strong>Referrer Updates:</strong> Status progress (intake, engagement, client submission, outcome)</li>
+                        <li><strong>Candidate Updates:</strong> Progress messages, empathetic outreach</li>
+                        <li><strong>Client Communication:</strong> Predefined, editable shortlist messages</li>
+                        <li><strong>Channels:</strong> Outlook, Teams, WhatsApp, SMS</li>
+                        <li><strong>AI-assisted drafting:</strong> auto-tailored from notes, editable before sending</li>
+                        <li><strong>Logging:</strong> All outbound communications logged for accountability</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.5 Resume & Client Delivery</h3>
+                    <ul>
+                        <li>Store original + Quadrant-formatted resumes</li>
+                        <li>One-click package export</li>
+                        <li>Submission routed via Account Manager</li>
+                        <li>Full history of when/where profile was shared</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.6 Security & Governance</h3>
+                    <ul>
+                        <li>Role-based access (Leadership: Read/Lookup; Bench Sales & Recruitment: Add/Read/Modify; Admin: Full)</li>
+                        <li>No permanent deletion—only deactivate profiles</li>
+                        <li>GDPR/PIPEDA compliant handling of candidate PII</li>
+                        <li>Full audit logs for edits and communication</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>3.7 Admin & User Management</h3>
+                    <ul>
+                        <li>Add/remove users</li>
+                        <li>Assign/revoke roles</li>
+                        <li>Monitor usage and compliance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="workflows">
+                <h2>4. Key Workflows (HOW)</h2>
+                
+                <div class="workflow-item">
+                    <h4>Candidate Intake (Bench Sales):</h4>
+                    <p>Receive profile <span class="workflow-arrow">→</span> Phone call <span class="workflow-arrow">→</span> Intake form <span class="workflow-arrow">→</span> Verification <span class="workflow-arrow">→</span> Enter into TEPS <span class="workflow-arrow">→</span> Case created <span class="workflow-arrow">→</span> Candidate + Referrer notified</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h4>Requirement Lookup (Bench Sales):</h4>
+                    <p>Search Quadrant employees <span class="workflow-arrow">→</span> If not found, search Referrer pool <span class="workflow-arrow">→</span> If not found, forward to Recruitment <span class="workflow-arrow">→</span> Results displayed (Top N/custom)</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h4>Recruitment Flow:</h4>
+                    <p>Intake external candidate <span class="workflow-arrow">→</span> Verify <span class="workflow-arrow">→</span> Create case <span class="workflow-arrow">→</span> Manage lifecycle <span class="workflow-arrow">→</span> Shortlist <span class="workflow-arrow">→</span> Forward to Account Manager</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h4>Communication Flow:</h4>
+                    <p>AI drafts message <span class="workflow-arrow">→</span> User edits <span class="workflow-arrow">→</span> Sent via Outlook/Teams/WhatsApp/SMS <span class="workflow-arrow">→</span> Logged under case</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h4>Submission Flow:</h4>
+                    <p>Bench Sales/Recruitment selects candidates <span class="workflow-arrow">→</span> Generate package <span class="workflow-arrow">→</span> Account Manager submits to client</p>
+                </div>
+            </section>
+
+            <section id="nfr">
+                <h2>5. Non-Functional Requirements</h2>
+                <div class="requirement-box">
+                    <div class="requirement-item">
+                        <span class="requirement-label">Accuracy:</span>
+                        <span class="requirement-value">≥90% recall for JD→candidate matches</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Speed:</span>
+                        <span class="requirement-value">Search &lt;1.5s; Export &lt;10s</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Availability:</span>
+                        <span class="requirement-value">≥99.5% uptime</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Cost:</span>
+                        <span class="requirement-value">Optimized using SQL + Azure Blob + Azure Search</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Usability:</span>
+                        <span class="requirement-value">Minimal clicks, intuitive design, case-first workflow</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="governance">
+                <h2>6. Governance & Compliance</h2>
+                <div class="module-card">
+                    <ul>
+                        <li>Role-based access control</li>
+                        <li>GDPR/PIPEDA compliance for PII</li>
+                        <li>Secure data storage in Azure SQL + Blob</li>
+                        <li>Non-repudiable audit logs for all actions</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="business-value">
+                <h2>7. Business Value</h2>
+                
+                <div class="business-value-card">
+                    <h4>Leadership</h4>
+                    <ul>
+                        <li>Rapid lookup + trusted analytics for client conversations</li>
+                    </ul>
+                </div>
+
+                <div class="business-value-card">
+                    <h4>Bench Sales</h4>
+                    <ul>
+                        <li>Streamlined ownership of candidate intake, verification, and case management</li>
+                    </ul>
+                </div>
+
+                <div class="business-value-card">
+                    <h4>Recruitment</h4>
+                    <ul>
+                        <li>Efficient external candidate sourcing when internal/referrals are insufficient</li>
+                    </ul>
+                </div>
+
+                <div class="business-value-card">
+                    <h4>Referrers</h4>
+                    <ul>
+                        <li>Transparent progress updates, increasing trust and repeat referrals</li>
+                    </ul>
+                </div>
+
+                <div class="business-value-card">
+                    <h4>Clients</h4>
+                    <ul>
+                        <li>Polished, ready-to-submit shortlists delivered faster</li>
+                    </ul>
+                </div>
+
+                <div class="business-value-card">
+                    <h4>Quadrant</h4>
+                    <ul>
+                        <li>IP ownership, reduced turnaround time, and industry differentiation</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Quadrant Technologies © 2025</p>
+            
+        </footer>
+    </div>
+</body>
+</html>
